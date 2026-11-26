@@ -1,109 +1,143 @@
-# angies.coding2 — portfolio site
+# AngiesCoding2
 
-A scroll-and-tap portfolio built around a 3D phone: an SMS conversation tells the story from music teacher to app developer, with an Avyra demo and an About Me page.
+### Where creativity meets code.
 
-**This is version 2M.** It is version 2L with the code sorted into separate files. The design and behaviour are the same as 2L; `docs/VERIFICATION-2M.md` shows how that was checked.
+**Mobile App Development · UX/UI Design · Creative Web Development**
 
-Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
+## About the project
 
-## Run it locally in VS Code
+AngiesCoding2 is my personal interactive developer portfolio — a space where I bring together creativity, design and programming.
 
-1. Open the folder `angiescoding2-portfolio-2M` in VS Code (**File → Open Folder…**).
-2. VS Code offers to install the recommended extension **Live Server**. Accept. (Or find "Live Server" by Ritwick Dey under Extensions.)
-3. Right-click `index.html` and choose **Open with Live Server**. The site opens at `http://127.0.0.1:5500/` and reloads when you save a file.
+Coming from a background in music and education, I've always been fascinated by the process of turning ideas into experiences. Today, as a mobile app development student, I'm exploring how technology can become another form of creative expression.
 
-Without the extension, open a terminal in the folder (**Terminal → New Terminal**) and run:
+Rather than building a traditional portfolio, I wanted to create something that feels personal, interactive and memorable.
 
-```bash
-python3 -m http.server 8000
-```
+The result is a portfolio built around a 3D smartphone, where visitors can explore my story, discover my projects and experience my development journey through an interactive conversation.
 
-Then open `http://localhost:8000/`. This simple server does not support partial file requests, which Safari needs for video, so the About Me video may not play in Safari this way. Chrome is fine, and so is Live Server.
+## Features
 
-**Do not open `index.html` by double-clicking it.** Browsers block JavaScript modules on `file://` pages, so the 3D phone cannot load. The page still works, but after 8 seconds it shows the simpler fallback phone instead.
+- Interactive 3D smartphone with realistic materials, lighting and reflections.
+- Conversation-based storytelling experience.
+- Scroll, drag, tap and swipe interactions.
+- Interactive Avyra app demo.
+- Responsive layouts for mobile, tablet and desktop.
+- Light and dark themes.
+- Multilingual support: English, Swedish and Spanish.
+- Animated About Me section with video and word-by-word text reveal.
+- Fallback phone interface when the 3D experience cannot be loaded.
 
-The site needs an internet connection for two things, as in 2L: Three.js (from the jsDelivr CDN, fixed at version 0.160.0) and the Google Fonts.
+## Tech stack
 
-## What is where
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure and content |
+| CSS3 | Styling, responsive design and animations |
+| JavaScript | Application logic and user interactions |
+| Three.js | 3D modelling, rendering and lighting |
+| Git & GitHub | Version control and project development |
+| Visual Studio Code | Development environment |
 
-```
-index.html            the page: header, phone, About Me, menu, and the list of files to load
-css/                  styles, numbered in the order they load
-  00-page-shell.css     base rules Claude Artifacts used to add around the page
-  01-tokens-base.css    colours, fonts and sizes for light and dark theme
-  02-header-layout.css  header, navigation, page layout, side panel
-  03-phone-stage.css    the phone body and the stage it stands on
-  04-phone-screen.css   everything on the phone screen: lock screen, chat, Avyra demo
-  05-responsive.css     adjustments for small and large screens
-  06-phone-3d.css       how the HTML screen sits on the 3D phone
-  07-chat-design.css    the chat's glass look, bubbles, buttons
-  08-about.css          About Me page
-  09-menu.css           hamburger menu
-  10-about-text.css     About Me text: readability and the word-by-word focus effect
-js/                   scripts, numbered in the order they load
-  01-texts.js           every text in Swedish, English and Spanish
-  02-conversation.js    conversation steps, About Me open/close, the pausable clock
-  03-phone-motion.js    how the phone turns, tilts and pauses
-  04-screens.js         lock screen, clock, chat messages and buttons
-  05-avyra-demo.js      the Avyra demo inside the phone
-  06-side-panel.js      the text panel beside the phone on wide screens
-  07-language.js        language switching
-  08-interaction.js     start, taps, swipes, wheel and keys
-  09-menu.js            hamburger menu
-  10-about.js           About Me: video button, localization, word-by-word reveal
-  11-theme.js           light/dark toggle
-  12-boot.js            starts everything
-  13-phone3d-gate.js    decides between the 3D phone and the fallback phone
-  phone3d/              the Three.js phone (ES modules)
-    phone3d.js            loads Three.js and draws the phone
-    phone-model.js        the phone's shape and materials
-    studio.js             lights and reflections
-assets/
-  images/               lock-screen wallpaper, avatar, video poster
-  video/                the About Me video
-docs/                 verification report for this version, older notes, a checking tool
-```
+The portfolio is built with vanilla HTML, CSS and JavaScript, without a frontend framework or build process.
 
-## Two things to know before editing
+Three.js version 0.160.0 is loaded through the jsDelivr CDN. Google Fonts is used for typography.
 
-**The order of the files matters.** The stylesheets were written so that later ones adjust earlier ones, and the scripts share one global scope, so a function defined in one file is used in others. Keep the order in `index.html` as it is. If you add a file, add it at the end of its list.
+## Architecture
 
-**The code is kept exactly as it was in 2L.** Formatting a file (by hand or on save) reflows it completely: the site still works, but Git then shows every line as changed and the comparison with 2L in `docs/tools/` no longer matches. This folder includes `.vscode/settings.json`, which turns off format-on-save here.
+The project is organized into separate files to improve readability, maintainability and future development while preserving the original design and functionality.
 
-Common places to look:
+| File or directory | Responsibility |
+|---|---|
+| `index.html` | Main structure and resource loading |
+| `css/` | Styling, design tokens, layouts and animations |
+| `js/` | Application logic, navigation and interactions |
+| `js/phone3d/` | 3D phone model, rendering and lighting |
+| `assets/images/` | Images, wallpapers and visual assets |
+| `assets/video/` | About Me video |
+| `.vscode/` | Development environment configuration |
+| `.gitignore` | Version control exclusions |
 
-| To change | Open |
-| --- | --- |
-| Any text or translation | `js/01-texts.js` |
-| Colours, fonts, light and dark theme | `css/01-tokens-base.css` |
-| The order of the conversation | `js/02-conversation.js` |
-| The word-by-word effect (speed, blur, focus line) | `js/10-about.js` and `css/10-about-text.css` |
-| The About Me layout | `css/08-about.css` |
-| Images and the video | `assets/` |
+### Core JavaScript modules
 
-## Putting it on GitHub
+| Module | Responsibility |
+|---|---|
+| `01-texts.js` | Translations and multilingual content |
+| `02-conversation.js` | Conversation flow |
+| `03-phone-motion.js` | Phone rotation and movement |
+| `04-screens.js` | Lock screen and chat interface |
+| `05-avyra-demo.js` | Interactive Avyra experience |
+| `06-side-panel.js` | Desktop content panel |
+| `07-language.js` | Language switching |
+| `08-interaction.js` | Touch, mouse and keyboard interactions |
+| `09-menu.js` | Navigation menu |
+| `10-about.js` | About Me interactions and animations |
+| `11-theme.js` | Theme switching |
+| `12-boot.js` | Application initialization |
+| `13-phone3d-gate.js` | 3D loading and fallback handling |
 
-Nothing in this folder publishes anything by itself. When you are ready:
+### 3D architecture
 
-```bash
-git init
-git add .
-git commit -m "angies.coding2 portfolio, version 2M"
-git branch -M main
-git remote add origin https://github.com/<your-user>/<your-repo>.git
-git push -u origin main
-```
+| Module | Responsibility |
+|---|---|
+| `phone3d.js` | Three.js initialization and rendering |
+| `phone-model.js` | Smartphone geometry and materials |
+| `studio.js` | Lighting and reflections |
 
-All paths in the project are relative, so the site also works from a subfolder address such as GitHub Pages (`https://<your-user>.github.io/<your-repo>/`).
+The CSS and JavaScript loading order is intentional and should be preserved. Classic JavaScript files currently share a global scope, while the Three.js implementation uses ES modules.
 
-If the repository is public, everything in the folder is public too, including the notes in `docs/`.
+## Getting started
 
-## Left as it was on purpose
+No package installation or build process is required.
 
-These are not mistakes. They were kept so that 2M stays identical to 2L, and they are listed in the verification report:
+1. Open the project folder in Visual Studio Code.
+2. Install the Live Server extension by Ritwick Dey.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
 
-- The browser tab title still reads "Angiescoding2 Test 2L".
-- A few comments in the code mention old locations such as `three/phone3d.js` or `assets/avatar-angie.jpg`. The real references are updated; only the comments are old.
-- `assets/images/lockscreen.jpg` is not used by the site any more. It was in 2L, so it is still here.
-- One `<meta name="claude:…">` tag in `index.html` only means something inside Claude. It does nothing elsewhere.
-- There is no favicon, so the browser shows its default tab icon.
+The portfolio will open in your browser.
+
+A local HTTP server is required for JavaScript modules to load correctly. Opening the HTML file directly may activate the fallback phone experience instead.
+
+An internet connection is required to load Three.js and Google Fonts.
+
+## Development & testing
+
+Version 2M introduces a more structured file architecture while preserving the visual design and functionality of the previous version.
+
+The refactoring was accompanied by regression checks, visual comparisons and interaction testing across desktop, tablet and mobile viewport sizes.
+
+Further testing on physical devices, additional browsers and accessibility features is part of the ongoing development process.
+
+## Roadmap
+
+- [x] Interactive 3D smartphone
+- [x] Conversation-based portfolio experience
+- [x] Avyra app demonstration
+- [x] Multilingual support
+- [x] Light and dark themes
+- [x] Responsive layouts
+- [x] Modular file organization
+- [ ] Interactive project gallery
+- [ ] CartNote — Android development project
+- [ ] Jorges Lastbilar — client website
+- [ ] Individual project case studies
+- [ ] Expanded accessibility and performance testing
+- [ ] Official portfolio launch
+
+## About me
+
+I'm a mobile app development student with a background in music and education, a passion for UX/UI design and a curiosity for how things work behind the screen.
+
+AngiesCoding2 is more than a portfolio. It is a living documentation of my growth as a developer, designer and creative thinker.
+
+I believe that learning is a continuous process, and this portfolio will evolve alongside me — one idea, one project and one line of code at a time.
+
+## Let's connect
+
+- GitHub: [angiescoding2](https://github.com/angiescoding2)
+- Email: angies.coding2@gmail.com
+
+---
+
+**Designed with curiosity. Built with purpose. Evolving with every line of code.**
+
+AngiesCoding2
