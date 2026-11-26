@@ -1,0 +1,14 @@
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  /* phone only, whitespace around it — the story is told inside the chat */
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+  .stage{overflow:hidden}
+  .panel,.path,.nav{display:none}
+  .lang{display:none}              /* 2K: the languages live in the menu on phones and tablets */
+  .scene{font-size:min(10px,1.34cqh,2.75cqw)}
+  .podium{font-size:.68em}
+  .hint{bottom:max(14px,env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .hint i,.hint span,.b,.chip{animation:none}
+}

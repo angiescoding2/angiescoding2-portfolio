@@ -1,0 +1,22 @@
+# Systemfiler
+.DS_Store
+Thumbs.db
+
+# Beroenden
+node_modules/
+
+# Loggfiler
+*.log
+
+# Miljövariabler och hemliga nycklar
+.env
+.env.*
+!.env.example
+
+# Komprimerade säkerhetskopior
+*.zip
+
+# Internal development documentation
+docs/history/
+docs/screenshots-2M/
+docs/tools/

@@ -1,0 +1,22 @@
+/* ===== 2L: readability of the biography =====
+   One centred column of about 65 characters up to 1023 px (phones, upright tablets); two columns from 1024 px. */
+.about-page{overflow-x:hidden}
+.about-content{overflow-x:clip}
+.about-story{line-height:1.8}
+@media (max-width:1023px){
+  .about-story{columns:1;max-width:31em;margin-left:auto;margin-right:auto;font-size:1.05rem;line-height:1.8}
+  .about-story p{margin-bottom:36px}
+  .about-story p:last-child{margin-bottom:0}
+}
+
+/* ===== 2L: word-by-word focus reveal of the biography (approved prototype 2) =====
+   Nothing here applies until the script has split a paragraph into its visual lines ("ab-split").
+   Without the script, with reduced motion, or if anything goes wrong, the paragraph is plain text. */
+.about-story p{position:relative}
+.ab-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;-webkit-user-select:none;user-select:none}
+.ab-split .ab-ln{display:inline-block;white-space:nowrap}
+.ab-split .ab-w{display:inline-block;opacity:.1;filter:blur(8px);transform:translate3d(0px,0,0)}      /* waiting: a faint, out-of-focus ghost */
+.ab-split .ab-w.ab-in{opacity:1;filter:blur(0);transform:none;                                        /* comes into focus and stays */
+  transition:opacity 1000ms cubic-bezier(.3,0,.2,1),filter 1000ms cubic-bezier(.3,0,.2,1),transform 1000ms cubic-bezier(.16,.8,.3,1)}
+.ab-split .ab-w.ab-now{transition:none!important}
+@media (prefers-reduced-motion:reduce){.ab-split .ab-w{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}

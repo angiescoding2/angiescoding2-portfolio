@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Angiescoding2 Test 2L</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<!-- Base rules that Claude Artifacts added around the page. Keep this stylesheet first. -->
+<link rel="stylesheet" href="css/00-page-shell.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&family=Italiana&family=Inter:wght@400;500&family=Quicksand:wght@300&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!-- The site's styles. The order matters: later files adjust earlier ones. -->
+<link rel="stylesheet" href="css/01-tokens-base.css">
+<link rel="stylesheet" href="css/02-header-layout.css">
+<link rel="stylesheet" href="css/03-phone-stage.css">
+<link rel="stylesheet" href="css/04-phone-screen.css">
+<link rel="stylesheet" href="css/05-responsive.css">
+<link rel="stylesheet" href="css/06-phone-3d.css">
+<link rel="stylesheet" href="css/07-chat-design.css">
+<link rel="stylesheet" href="css/08-about.css">
+<link rel="stylesheet" href="css/09-menu.css">
+<link rel="stylesheet" href="css/10-about-text.css">
+</head>
+<body>
+
+<div class="site">
+  <header class="top">
+    <a class="wordmark" href="#" id="home">ANGIESCODING2</a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Huvudmeny">
+        <button type="button" data-go="app" data-i18n="nav_work"></button>
+        <button type="button" data-go="story2" data-i18n="nav_journey"></button>
+        <button type="button" data-go="story1" data-i18n="nav_about"></button>
+        <button type="button" data-go="end" data-i18n="nav_contact"></button>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="sv" aria-pressed="false">SV</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="theme" id="themeBtn">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="burger" id="menuBtn" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="panel" aria-live="polite"></section>
+
+    <div class="stage" id="stage">
+      <div class="scene">
+        <div class="podium" aria-hidden="true"><div class="pd-ground"></div><div class="pd-side"></div><div class="pd-top"></div><div class="pd-shadow" id="pdShadow"></div></div>
+        <div class="float">
+          <div class="phone" id="phone">
+            <div class="face back"><div class="cam"><i></i><i></i><i></i><b></b></div></div>
+            <div class="face front"><div class="bezel"><div class="screen on-lock" id="screen">
+              <div class="island"></div>
+              <div class="gloss"></div>
+              <div class="home-ind"></div>
+              <button type="button" class="app-back" id="appBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="back_sms"></span></button>
+              <div class="status">
+                <div class="left"><span class="clock" id="sbClock">9:41</span><button type="button" class="backlink" id="backlink"></button></div>
+                <div class="icons">
+                  <span class="sig"><b></b><b></b><b></b><b></b></span>
+                  <svg class="wifi" viewBox="0 0 20 15" fill="currentColor" aria-hidden="true"><path d="M10 15l3-3.6a4.6 4.6 0 0 0-6 0zM3.6 7.4l1.9 2.3a7 7 0 0 1 9 0l1.9-2.3a10 10 0 0 0-12.8 0zM0 3.1l1.9 2.3a13.4 13.4 0 0 1 16.2 0L20 3.1a16.4 16.4 0 0 0-20 0z"/></svg>
+                  <span class="batt"></span>
+                </div>
+              </div>
+
+              <div class="view lock" id="vLock" aria-hidden="false">
+                <div class="date" id="lockDate"></div>
+                <div class="big" id="lockTime">9:41</div>
+                <button type="button" class="notif" id="notif" tabindex="-1">
+                  <span class="app-ic ac-ic" aria-hidden="true"><b>AC²</b></span>
+                  <strong>Angie</strong><small data-i18n="notif_now"></small>
+                  <span data-i18n="m_hi"></span>
+                </button>
+                <div class="wp-text" aria-hidden="true"><span data-i18n="wp1"></span><i>·</i><span data-i18n="wp2"></span></div>
+                <span class="qb l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3h8l-1 5H9zM9 8h6v12a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/></svg></span>
+                <span class="qb r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+              </div>
+
+              <div class="view chat" id="vChat" aria-hidden="true" style="transform:translateX(100%)">
+                <div class="chat-head">
+                  <div class="ch-logo">ANGIESCODING2</div>
+                </div>
+                <div class="msgs" id="msgs"><div class="spacer"></div></div>
+                <div class="chips" id="chips"></div>
+                <div class="inputbar" aria-hidden="true"><span class="plus">+</span><span class="field" id="field"><span data-i18n="type_msg"></span><i class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></span></div>
+              </div>
+
+              <div class="view app" id="vApp" aria-hidden="true" style="transform:translateY(100%)"></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hint"><i></i><span data-i18n="hint"></span></div>
+    </div>
+
+    <aside class="path" aria-labelledby="pathLabel">
+      <h2 id="pathLabel" data-i18n="path_label"></h2>
+      <ol id="pathList"></ol>
+    </aside>
+  </main>
+</div>
+
+
+<!-- 2I: separate scrollable About experience; the existing phone page stays untouched. -->
+<section class="about-page" id="about" aria-label="Om mig" aria-hidden="true" inert>
+  <header class="about-top">
+    <button class="about-back" id="aboutBack" type="button">← <span id="aboutBackLabel">Tillbaka</span></button>
+    <div class="about-tools">
+      <span class="about-brand">ANGIESCODING2</span>
+      <button type="button" class="theme" id="aboutThemeBtn"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <button type="button" class="burger" id="aboutMenuBtn" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="about-hero">
+    <video id="aboutVideo" src="assets/video/about-angie.mp4" poster="assets/images/about-poster.jpg" playsinline muted loop preload="metadata" aria-label="Video med Angie i studiomiljö"></video>
+    <div class="about-script" aria-hidden="true">About me</div>
+    <button type="button" id="aboutVideoControl" class="about-video-control" aria-label="Spela upp videon">▶ Spela</button>
+  </div>
+  <article class="about-content">
+    <p class="about-eyebrow" id="aboutEyebrow">OM MIG</p>
+    <h1 class="about-title">I love turning ideas into <em>something real.</em></h1>
+    <div class="about-story" id="aboutStory" lang="sv">
+      <p>Jag har alltid varit en kreativ person. Musik, design och skapande har länge varit en naturlig del av mitt liv. Det jag älskar mest är att få en idé, utforska möjligheterna och sedan se den bli verklighet.</p>
+      <p>Som musiklärare har jag lärt mig att tänka lösningsorienterat, vara flexibel och anpassa mitt arbetssätt efter människors olika behov. Jag har arbetat med allt från konflikthantering till att skapa undervisningsmaterial som gör lärandet mer tillgängligt.</p>
+      <p>Min nyfikenhet ledde mig så småningom till programmering och apputveckling. Jag fascineras av möjligheten att kombinera design, teknik och problemlösning för att skapa digitala upplevelser som både är visuellt tilltalande och fyller en funktion.</p>
+      <p>Jag är fortfarande i början av min resa som utvecklare. Jag lär mig genom att utforska, söka kunskap, testa idéer och använda verktyg som AI för att förstå nya koncept och felsöka.</p>
+      <p>För mig handlar programmering om mycket mer än kod. Det handlar om att skapa, förstå människor och hitta nya sätt att förverkliga idéer.</p>
+    </div>
+    <p class="about-quote">Only the mind is the limit.</p>
+  </article>
+</section>
+
+<!-- 2K: one menu for phones and tablets. It sits above both the phone page and About Me, so it works the same from both. -->
+<div class="mnu" id="menu" hidden aria-hidden="true">
+  <div class="mnu-scrim" data-menu-close></div>
+  <div class="mnu-sheet" id="menuSheet" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="mnu-head">
+      <span class="mnu-brand">ANGIESCODING2</span>
+      <button type="button" class="mnu-close" id="menuClose" data-menu-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <nav id="menuNav">
+      <ul class="mnu-list">
+        <li><button type="button" class="mnu-item" data-menu="about"><span class="mnu-n" aria-hidden="true">01</span><span data-i18n="menu_about"></span></button></li>
+        <li><button type="button" class="mnu-item" data-menu="projects"><span class="mnu-n" aria-hidden="true">02</span><span data-i18n="menu_projects"></span></button></li>
+        <li><button type="button" class="mnu-item" data-menu="contact"><span class="mnu-n" aria-hidden="true">03</span><span data-i18n="menu_contact"></span></button></li>
+        <li><button type="button" class="mnu-item" id="menuLangBtn" data-menu="lang" aria-expanded="false" aria-controls="menuLangs"><span class="mnu-n" aria-hidden="true">04</span><span data-i18n="menu_lang"></span><svg class="mnu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="mnu-langs" id="menuLangs" role="group" hidden>
+            <button type="button" data-lang="sv" lang="sv" aria-pressed="false">Svenska</button>
+            <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+            <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- The site's scripts. The order matters: each file builds on the ones before it. -->
+<script src="js/01-texts.js"></script>
+<script src="js/02-conversation.js"></script>
+<script src="js/03-phone-motion.js"></script>
+<script src="js/04-screens.js"></script>
+<script src="js/05-avyra-demo.js"></script>
+<script src="js/06-side-panel.js"></script>
+<script src="js/07-language.js"></script>
+<script src="js/08-interaction.js"></script>
+<script src="js/09-menu.js"></script>
+<script src="js/10-about.js"></script>
+<script src="js/11-theme.js"></script>
+<script src="js/12-boot.js"></script>
+
+<!-- ===== Step 2A + 2B: Three.js phone — integration test. Remove these tags to return to the CSS phone only. ===== -->
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="js/13-phone3d-gate.js"></script>
+<script type="module" src="js/phone3d/phone3d.js"></script>
+
+</body>
+</html>

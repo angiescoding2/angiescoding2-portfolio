@@ -1,0 +1,41 @@
+/* ---------- stage ---------- */
+.stage{position:relative;height:100%;min-height:0;container-type:size;display:grid;place-items:center;touch-action:none;cursor:pointer}
+.stage.live{cursor:default}
+.scene{width:100%;font-size:min(10.5px,1.22cqh,1.9cqw);margin-bottom:28px;display:flex;flex-direction:column-reverse;align-items:center;isolation:isolate}
+/* the podium comes first in the HTML and the phone second, so the phone is always painted on top (Safari ignores z-index next to 3D) */
+.float{perspective:140em;position:relative;z-index:2;width:27.2em;height:56em}
+.phone{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.slice{position:absolute;inset:0;border-radius:4.4em;background:linear-gradient(90deg,var(--ti-c),var(--ti-a) 18%,var(--ti-b) 50%,var(--ti-a) 82%,var(--ti-c))}
+.face{position:absolute;inset:0;border-radius:4.4em;backface-visibility:hidden}
+.front{transform:translateZ(.8em);background:linear-gradient(135deg,var(--ti-a),var(--ti-b) 45%,var(--ti-a));padding:.3em}
+.bezel{height:100%;border-radius:4.1em;background:#0D0D0F;padding:.55em}
+.screen{position:relative;height:100%;border-radius:3.6em;overflow:hidden;background:var(--screen);font-family:var(--ios);color:var(--ios-ink);cursor:default;transition:background .4s}
+.back{transform:rotateY(180deg) translateZ(.8em);background:linear-gradient(160deg,#E4DFD7,#C9C3BA 55%,#DAD5CD)}
+.cam{position:absolute;top:1.7em;left:1.7em;width:10em;height:10em;border-radius:2.8em;background:linear-gradient(140deg,#D3CDC4,#BDB7AE);box-shadow:inset 0 0 0 .15em rgba(255,255,255,.35)}
+.cam i{position:absolute;width:3.8em;height:3.8em;border-radius:50%;background:radial-gradient(circle at 40% 38%,#5b6170,#16181d 55%,#2a2c31);box-shadow:0 0 0 .35em #a7a197}
+.cam i:nth-child(1){top:.8em;left:.8em}.cam i:nth-child(2){bottom:.8em;left:.8em}.cam i:nth-child(3){top:3.1em;right:.7em}
+.cam b{position:absolute;right:1.5em;bottom:1.5em;width:1.1em;height:1.1em;border-radius:50%;background:radial-gradient(circle,#fff8e6,#d8cfbf)}
+/* side buttons (action, volume, power) — each built from 3 thin layers so they have depth */
+.sbtn{position:absolute;width:.55em;border-radius:.3em;background:linear-gradient(90deg,var(--ti-c),var(--ti-a) 60%,var(--ti-b))}
+.sbtn.l{left:-.38em}.sbtn.r{right:-.38em}
+/* glass reflection on the screen */
+.gloss{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:30;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,0) 35%);transition:opacity 1s ease}
+.stage.live .gloss{opacity:0}
+.home-ind{position:absolute;bottom:.75em;left:50%;width:11em;height:.42em;margin-left:-5.5em;border-radius:1em;background:var(--home-ind);z-index:21;transition:background .4s}
+.screen.on-lock .home-ind{background:rgba(255,255,255,.9)}
+.screen.on-app .home-ind{background:#111}
+
+.podium{position:relative;z-index:1;width:50em;height:15.5em;margin-top:-2.6em}
+.pd-ground{position:absolute;left:3%;right:3%;bottom:-1.8em;height:4em;border-radius:50%;background:radial-gradient(closest-side,var(--ground),transparent);filter:blur(.5em)}
+.pd-side{position:absolute;left:0;right:0;top:5.5em;height:10em;border-radius:0 0 50% 50%/0 0 5.5em 5.5em;background:linear-gradient(90deg,var(--pd-1),var(--pd-2) 28%,var(--pd-3) 50%,var(--pd-4) 74%,var(--pd-5))}
+.pd-top{position:absolute;left:0;right:0;top:0;height:11em;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--pd-top1),var(--pd-top2) 68%,var(--pd-top3));box-shadow:inset 0 -.2em .4em rgba(120,110,100,.08),inset 0 .14em 0 var(--glass)}
+.pd-shadow{position:absolute;left:50%;top:3.2em;width:22em;height:4.2em;margin-left:-11em;border-radius:50%;background:radial-gradient(closest-side,var(--shadow),transparent);filter:blur(.5em)}
+
+.hint{position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hint);transition:opacity .4s;pointer-events:none;white-space:nowrap}
+/* after 4 seconds without interaction the hint starts pulsing softly */
+.hint span{animation:hintPulse 2.6s ease-in-out 4s infinite}
+@keyframes hintPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hint i{width:1px;height:22px;background:linear-gradient(var(--hint),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.stage.live .hint{opacity:0}
+

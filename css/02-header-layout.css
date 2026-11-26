@@ -1,0 +1,44 @@
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 8px}
+.wordmark{font-family:var(--logo);font-weight:300;font-size:clamp(1.1rem,1.9vw,1.45rem);letter-spacing:.06em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:10px}
+.nav{display:flex;gap:2px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
+.nav button{background:none;border:0;border-radius:999px;padding:6px 14px;font-family:var(--menu);font-size:.92rem;font-weight:400;letter-spacing:-.005em;color:var(--ink);text-transform:lowercase;transition:background .2s}
+.nav button:hover{background:var(--accent-soft)}
+.lang{display:flex;align-items:center;gap:2px}
+.lang button{background:none;border:0;border-bottom:1px solid transparent;padding:4px 5px 3px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--muted);text-transform:lowercase;transition:color .2s,border-color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.theme{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;padding:0;transition:background .2s}
+.theme:hover{background:var(--accent-soft)}
+.theme svg{width:15px;height:15px}
+.theme .moon{display:var(--moon)}.theme .sun{display:var(--sun)}
+
+/* ---------- main grid ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:0}
+/* only the phone on the page: the story text and the chapter list beside it are switched off */
+.panel,.path{display:none}
+main:not(.live) .panel,main:not(.live) .path{opacity:0;visibility:hidden;transform:translateY(10px)}
+.path{transition:opacity .7s ease .5s,visibility .7s ease .5s,transform .7s ease .5s}
+
+.panel{max-width:30rem;transition:opacity .45s ease,transform .45s ease,visibility .45s ease}
+.panel.swap{opacity:0;transform:translateY(8px)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.panel h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,3.6vw,3.3rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.panel p{font-size:1.02rem;line-height:1.6;color:var(--muted);margin:0 0 12px;max-width:36ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink);background:var(--glass)}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--mono);font-size:.9rem;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+.path{justify-self:end;width:min(100%,15rem)}
+.path h2{font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-left:1px solid var(--line)}
+.path button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;width:100%;text-align:left;background:none;border:0;padding:8px 0 8px 16px;position:relative}
+.path button::before{content:"";position:absolute;left:-4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--ti-b)}
+.path .k{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.06em;grid-column:1/-1}
+.path .n{font-family:var(--serif);font-size:1.15rem;color:var(--muted);grid-column:1/-1}
+.path li.seen .n{color:var(--ink)}
+.path li.seen button::before{background:var(--ti-b);border-color:var(--ti-b)}
+.path li.now button::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.path li.now .n{color:var(--accent)}
+

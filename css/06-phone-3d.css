@@ -1,0 +1,50 @@
+/* ===== Step 2A + 2B: Three.js phone — integration test (remove this block + the scripts at the end to undo) =====
+   The CSS phone stays complete as the fallback. The p3d-* rules only apply when the 3D phone has started
+   (html.p3d-active is set by three/phone3d.js after its first successful frame). */
+.p3d-canvas{position:absolute;left:-30%;top:-15%;width:160%;height:130%;z-index:0;pointer-events:none;display:block;opacity:0;transition:opacity .6s ease}
+html.p3d-active .p3d-canvas{opacity:1}
+#phone{z-index:1}
+/* while the 3D phone loads, hold the CSS phone back (max ~8 s, then it is shown as the fallback) */
+html.p3d-loading #phone{opacity:0}
+/* 3D active: hide the CSS phone's body — the 3D phone is the only phone drawn */
+html.p3d-active #phone > .slice,html.p3d-active #phone > .sbtn,html.p3d-active #phone > .back{visibility:hidden}
+html.p3d-active #phone .front,html.p3d-active #phone .bezel{background:transparent}
+/* 2B: the real HTML screen lies exactly on the 3D display plane and moves with the phone.
+   --p3d-screen-z / --p3d-sx / --p3d-sy are computed from the 3D model by phone3d.js (defaults = 1C model). */
+html.p3d-active #phone .front{transform:translateZ(var(--p3d-screen-z,1.7266em))}
+/* the CSS phone's .bezel is content-box, which makes the HTML screen 55.4em tall and 0.55em off-centre;
+   with border-box it is exactly 25.5 × 54.3em and centred on the 3D display (only while the 3D phone is active) */
+html.p3d-active #phone .bezel{box-sizing:border-box}
+html.p3d-active #phone .screen{transform:scale(var(--p3d-sx,.9847),var(--p3d-sy,.9907));border-radius:3.9em}
+#phone .face{-webkit-backface-visibility:hidden}   /* Safari: never show the screen through the back */
+
+/* ===== Step 2B: lock-screen wallpaper — inside the phone only (also used by the CSS fallback phone) =====
+   Light: the champagne light from the approved 1C prototype. Dark: the approved dark champagne-silk photo. */
+:root{
+  --lock-bg:
+    radial-gradient(ellipse 75% 19% at 50% 20%,rgba(120,72,56,.22),rgba(120,72,56,0)),
+    radial-gradient(ellipse 75% 16% at 50% 60%,rgba(120,72,56,.24),rgba(120,72,56,0)),
+    linear-gradient(rgba(60,35,25,.28),rgba(60,35,25,0) 32%,rgba(60,35,25,0) 70%,rgba(60,35,25,.32)),
+    linear-gradient(58deg,rgba(255,250,246,0) 38%,rgba(255,250,246,.28) 50%,rgba(255,250,246,0) 62%),
+    radial-gradient(circle 15.3em at 85% 35%,rgba(255,236,226,.35),rgba(255,236,226,0)),
+    radial-gradient(circle 23em at 95% 85%,rgba(150,98,82,.35),rgba(150,98,82,0)),
+    radial-gradient(circle 28em at 15% 12%,rgba(255,246,240,.75),rgba(255,246,240,0)),
+    linear-gradient(164deg,#F3DED3,#E6C4B4 50%,#D3A894);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --lock-bg:
+    radial-gradient(ellipse 75% 19% at 50% 20%,rgba(55,32,22,.25),rgba(55,32,22,0)),
+    radial-gradient(ellipse 75% 16% at 50% 60%,rgba(55,32,22,.25),rgba(55,32,22,0)),
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55)),
+    url("../assets/images/lock-silk-dark.jpg") center/cover no-repeat #1A120E;
+}}
+:root[data-theme="dark"]{
+  --lock-bg:
+    radial-gradient(ellipse 75% 19% at 50% 20%,rgba(55,32,22,.25),rgba(55,32,22,0)),
+    radial-gradient(ellipse 75% 16% at 50% 60%,rgba(55,32,22,.25),rgba(55,32,22,0)),
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55)),
+    url("../assets/images/lock-silk-dark.jpg") center/cover no-repeat #1A120E;
+}
+.lock{background:var(--lock-bg)}
+/* Step 2B: the previous lock-screen photo (--wallpaper) is no longer used; see --lock-bg above. */
+

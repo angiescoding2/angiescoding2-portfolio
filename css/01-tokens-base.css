@@ -1,0 +1,55 @@
+/* Layout: at rest only the floating phone on its podium, surrounded by whitespace.
+   After the first interaction the story text fades in on the left and the visitor's path on the right (desktop only). */
+:root{
+  --bg:#FBF8F3; --bg-glow:#FFFEFB; --ink:#1F1B22; --muted:#6F6874; --line:#E6E0D7;
+  --accent:#6B5A8E; --accent-soft:#ECE7F3;
+  --ti-a:#DCD7CF; --ti-b:#B9B3AA; --ti-c:#8F897F;
+  --glass:rgba(255,255,255,.6); --hint:#4A4350;
+  --pd-1:#D8D5CF; --pd-2:#F2F0EC; --pd-3:#FBFAF8; --pd-4:#EDEAE5; --pd-5:#CDC9C2;
+  --pd-top1:#FFFFFF; --pd-top2:#F4F2EE; --pd-top3:#E6E3DE;
+  --shadow:rgba(70,58,48,.32); --ground:rgba(70,58,48,.14);
+  --ios-blue:#0A84FF; --ios-gray:#E9E9EB; --screen:#FFFFFF; --ios-ink:#000000;
+  --chat-head:#F9F9F9; --chat-line:#E5E5EA; --field-line:#D1D1D6; --plus-bg:#E9E9EB;
+  --chip-bg:#FFFFFF; --chip-hover:#EAF3FF; --home-ind:#111111;
+  --moon:block; --sun:none;
+  --display:"Italiana","Didot","Bodoni 72",Georgia,serif;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --logo:"Quicksand","Avenir Next",system-ui,sans-serif;
+  --menu:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ios:-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+/* dark mode: follows the visitor's system setting, or the moon/sun button in the header */
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#141217; --bg-glow:#25202B; --ink:#F1ECE6; --muted:#A79FAD; --line:#302A36;
+  --accent:#B8A5DC; --accent-soft:#2D2639; --glass:rgba(255,255,255,.05); --hint:#D2CAD8;
+  --ti-a:#BDB7AE; --ti-b:#8E887F; --ti-c:#5C5750;
+  --pd-1:#17151A; --pd-2:#2A262E; --pd-3:#38333C; --pd-4:#28242B; --pd-5:#151317;
+  --pd-top1:#4A4450; --pd-top2:#36313B; --pd-top3:#28242C;
+  --shadow:rgba(0,0,0,.65); --ground:rgba(0,0,0,.55);
+  --screen:#000000; --ios-ink:#FFFFFF; --ios-gray:#26252A; --chat-head:#161618; --chat-line:#2C2C2E;
+  --field-line:#3A3A3C; --plus-bg:#2C2C2E; --chip-bg:#000000; --chip-hover:#0B2442; --home-ind:#FFFFFF;
+  --moon:none; --sun:block;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141217; --bg-glow:#25202B; --ink:#F1ECE6; --muted:#A79FAD; --line:#302A36;
+  --accent:#B8A5DC; --accent-soft:#2D2639; --glass:rgba(255,255,255,.05); --hint:#D2CAD8;
+  --ti-a:#BDB7AE; --ti-b:#8E887F; --ti-c:#5C5750;
+  --pd-1:#17151A; --pd-2:#2A262E; --pd-3:#38333C; --pd-4:#28242B; --pd-5:#151317;
+  --pd-top1:#4A4450; --pd-top2:#36313B; --pd-top3:#28242C;
+  --shadow:rgba(0,0,0,.65); --ground:rgba(0,0,0,.55);
+  --screen:#000000; --ios-ink:#FFFFFF; --ios-gray:#26252A; --chat-head:#161618; --chat-line:#2C2C2E;
+  --field-line:#3A3A3C; --plus-bg:#2C2C2E; --chip-bg:#000000; --chip-hover:#0B2442; --home-ind:#FFFFFF;
+  --moon:none; --sun:block;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:radial-gradient(ellipse 70% 60% at 50% 48%,var(--bg-glow),var(--bg) 70%) var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;transition:background-color .4s,color .4s}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.site{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
